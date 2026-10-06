@@ -1,29 +1,30 @@
-# Getting Started
+# ARCADE PNW
 
-First, run the development server:
+Public site for Purdue Northwest ARCADE, the rocketry chapter. Live at [arcadepnw.com](https://arcadepnw.com).
+
+![NASA Student Launch section](docs/media/nasa.jpg)
+
+The public pages are home, projects, team, events, contact, and join. The home page describes NASA Student Launch, rocket design work, and student-led teams. Officers use the same style of dashboard as the ASME site: projects, sponsors, members, teams, inquiries, and invites.
+
+When this screenshot was taken, the projects list and the upcoming-events list were empty. The NASA section and the sponsor block were not.
+
+## Architecture
+
+Next.js (App Router) and React. Supabase stores sponsors, published projects, and the team. TanStack Query is the client cache.
+
+`src/lib/pnw-events.ts` reads the university events list. `src/app/api/pnw-events/notify/route.ts` can post new events to Discord. The webhook is `DISCORD_WEBHOOK_URL`. `supabaseCron.txt` is a sample schedule with placeholder URLs.
+
+## Setup
+
+Copy `envExample.txt` to `.env.local` and fill in the Supabase URL and keys, the reCAPTCHA keys, `PNW_BASE_URL`, and `DISCORD_WEBHOOK_URL`.
 
 ```bash
-npm i
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
+## License
 
-# STACK:
-This document details the frontend and backend technologies, frameworks, libraries, and tools used throughout the ARCADE PNW website application. It covers the complete technology stack including the core framework (Next.js/React), state management (TanStack Query), backend services (Supabase), UI component libraries, styling solutions, and development tooling.
-
-## Core Framework
-The application is built on Next.js 16.1.6 with React 19.2.4, utilizing the App Router architecture for file-based routing and built-in API routes.
-
-Key Framework Components
-Component	Version	Purpose
-next	16.1.6	Core framework with App Router, API routes, SSR/SSG
-react	19.2.4	UI component library and rendering engine
-react-dom	19.2.4	DOM rendering for React components
-
-# DB architecture:
-TODO
-
-# about this project:
-TODO
+Club project. There is no open-source license file. All rights reserved.
