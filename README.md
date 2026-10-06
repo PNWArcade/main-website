@@ -4,15 +4,36 @@ Public site for Purdue Northwest ARCADE, the rocketry chapter. Live at [arcadepn
 
 ![NASA Student Launch section](docs/media/nasa.jpg)
 
-The public pages are home, projects, team, events, contact, and join. The home page describes NASA Student Launch, rocket design work, and student-led teams. Officers use the same style of dashboard as the ASME site: projects, sponsors, members, teams, inquiries, and invites.
+The public pages are home, projects, team, events, contact, and join. The home page is built around three lines of work: NASA Student Launch, rocket design (propulsion, CAD, structures, flight dynamics), and student-led teams. Officers use a dashboard for projects, sponsors, members, teams, inquiries, and invites.
 
-When this screenshot was taken, the projects list and the upcoming-events list were empty. The NASA section and the sponsor block were not.
+When the screenshot above was taken, the projects list and the upcoming-events list were empty. The NASA section and the Hanson sponsor block were not.
 
 ## Architecture
 
-Next.js (App Router) and React. Supabase stores sponsors, published projects, and the team. TanStack Query is the client cache.
+```mermaid
+flowchart LR
+  visitor[Public pages]
+  officer[Officer dashboard]
+  next[Next.js App Router]
+  supa[(Supabase)]
+  events[pnw-events]
+  notify["/api/pnw-events/notify"]
+  pnw[PNW events API]
+  discord[Discord]
+  visitor --> next
+  officer --> next
+  next --> supa
+  next --> events
+  events --> pnw
+  notify --> pnw
+  notify --> discord
+```
 
-`src/lib/pnw-events.ts` reads the university events list. `src/app/api/pnw-events/notify/route.ts` can post new events to Discord. The webhook is `DISCORD_WEBHOOK_URL`. `supabaseCron.txt` is a sample schedule with placeholder URLs.
+Same shape as the ASME site, because the two sites share a stack. Next.js 16 App Router and React 19. Supabase holds sponsors and published projects. TanStack Query caches client reads. The home loader asks Supabase for sponsors and published projects, and asks `fetchPnwEvents` for three upcoming university events. A failure there becomes an empty list instead of taking down the page.
+
+`/api/pnw-events/notify` can post a new event to Discord. The webhook is `DISCORD_WEBHOOK_URL`. `supabaseCron.txt` is the same sample schedule as ASME: a weekly job and a job every six hours, both with placeholder URLs.
+
+The hero cycles two lines: `IGNITE. ASCEND. TRANSCEND.` and `PROPEL. PIONEER. PREVAIL.`
 
 ## Setup
 
