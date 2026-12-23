@@ -105,7 +105,7 @@ export async function Footer() {
           >
             <FontAwesomeIcon icon={faInstagram} className="h-5 w-5" />
           </Link>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline" className="rounded-full border-white/35 bg-transparent text-white hover:bg-white/10 hover:text-white">
             <Link href={user ? "/dashboard" : "/login"}>
               {user ? "Dashboard" : "Admin Login"}
             </Link>
