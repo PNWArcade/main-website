@@ -1,11 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/buttons/Button"
 import { JOIN_URL, NAV_LINKS } from "@/config/routes"
+import { SiteLogo } from "@/components/layout/logo/SiteLogo"
 
 interface NavbarProps {
   isHomePage?: boolean
@@ -75,15 +75,17 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <Image
-              src="/arcade.png"
-              alt="Arcade PNW"
-              width={160}
-              height={44}
+          <Link href="/" aria-label="ARCADE PNW home" className="relative flex shrink-0 items-center">
+            {/* Both marks are rendered so the swap fades with the bar instead of flashing. */}
+            <SiteLogo
+              tone="light"
               priority
-              className="h-9 w-auto sm:h-10"
-              style={{ width: "auto", height: "auto" }}
+              className={`h-10 transition-opacity duration-200 sm:h-11 ${overHero ? "opacity-100" : "opacity-0"}`}
+            />
+            <SiteLogo
+              tone="dark"
+              priority
+              className={`absolute inset-0 h-10 transition-opacity duration-200 sm:h-11 ${overHero ? "opacity-0" : "opacity-100"}`}
             />
           </Link>
 

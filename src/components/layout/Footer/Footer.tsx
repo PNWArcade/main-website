@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faInstagram } from "@fortawesome/free-brands-svg-icons"
-import Image from "next/image"
+import { SiteLogo } from "@/components/layout/logo/SiteLogo"
 import { Button } from "@/components/ui/buttons/Button"
 import { createClient } from "@/lib/supabase/server"
 import { CONTACT_EMAIL, INSTAGRAM_URL, NAV_LINKS } from "@/config/routes"
@@ -18,14 +18,7 @@ export async function Footer() {
     <footer className="w-full border-t border-white/10 bg-[#0A0A0E]">
       <PageContainer className="flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between">
         <div className="shrink-0">
-          <Image
-            src="/arcade.png"
-            alt="Arcade PNW"
-            width={180}
-            height={56}
-            className="h-14 w-auto"
-            style={{ width: "auto", height: "auto" }}
-          />
+          <SiteLogo tone="light" className="h-14" />
           <p className="mt-4 max-w-xs text-sm text-white/60">
             Student-built aerospace at Purdue Northwest.
           </p>
