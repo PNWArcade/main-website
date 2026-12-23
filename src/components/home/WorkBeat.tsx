@@ -14,6 +14,9 @@ export function WorkBeat({
   image,
   imageAlt,
   reverse = false,
+  fitWholeImage = false,
+  landscape = false,
+  photoAspect,
 }: {
   id: string
   title: string
@@ -21,6 +24,9 @@ export function WorkBeat({
   image: string
   imageAlt: string
   reverse?: boolean
+  fitWholeImage?: boolean
+  landscape?: boolean
+  photoAspect?: number
 }) {
   const imageWrapRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
@@ -51,8 +57,10 @@ export function WorkBeat({
 
         <motion.div
           ref={imageWrapRef}
+          style={photoAspect ? { aspectRatio: photoAspect } : undefined}
           className={cn(
-            "relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-6 md:aspect-[5/6]",
+            "relative overflow-hidden rounded-3xl md:col-span-6",
+            landscape ? "aspect-[4/3]" : "aspect-[4/5] md:aspect-[5/6]",
             reverse ? "md:order-1" : "md:order-2"
           )}
           initial={reduced ? false : { opacity: 0, clipPath: "inset(14% 14% 14% 14%)" }}
@@ -60,13 +68,16 @@ export function WorkBeat({
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-[-16%]">
+          <motion.div
+            style={fitWholeImage ? undefined : { y: imageY, scale: imageScale }}
+            className={fitWholeImage ? "absolute inset-0 bg-neutral-900" : "absolute inset-[-16%]"}
+          >
             <Image
               src={image}
               alt={imageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className={fitWholeImage ? "object-contain object-center" : "object-cover object-center"}
             />
           </motion.div>
         </motion.div>

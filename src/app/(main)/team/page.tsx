@@ -58,14 +58,13 @@ export default async function TeamPage() {
       <PageHero
         eyebrow="ARCADE AT PURDUE NORTHWEST"
         title="Building the next generation of engineers"
-        image="/team.jpg"
+        image="/club-nasa.webp"
         imageAlt="ARCADE team"
       >
         <div className="flex flex-wrap gap-4">
           {[
-            ["30+", "Active Members"],
-            ["15+", "Projects Annually"],
-            ["10+", "Industry Partners"],
+            ["2026", "USLI Rookie Award"],
+            ["2027", "Student Launch season"],
           ].map(([value, label]) => (
             <div key={label} className="lab-plate rounded-xl px-6 py-3">
               <p className="text-2xl font-semibold text-purdue-gold">{value}</p>
@@ -105,16 +104,11 @@ export default async function TeamPage() {
           </p>
         )}
 
-        <Reveal className="mt-16">
+        {pastPresidents.length > 0 && <Reveal className="mt-16">
           <h2 className="text-center text-3xl font-semibold text-foreground">Former Presidents</h2>
           <p className="mx-auto mt-2 mb-10 max-w-xl text-center text-muted-foreground">
             Honoring the leaders who shaped our organization&apos;s legacy.
           </p>
-          {!pastPresidents.length ? (
-            <p className="py-8 text-center text-muted-foreground">
-              No former presidents recorded yet.
-            </p>
-          ) : (
             <div
               className={`grid gap-6 ${
                 pastPresidents.length === 1
@@ -133,8 +127,7 @@ export default async function TeamPage() {
                 />
               ))}
             </div>
-          )}
-        </Reveal>
+        </Reveal>}
       </PageContainer>
     </div>
   )

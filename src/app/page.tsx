@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { fetchPnwEvents } from "@/lib/pnw-events"
 import HeroSequence from "@/components/home/HeroSequence"
+import SponsorIntroduction from "@/components/home/SponsorIntroduction"
 import { HomeStory } from "@/components/home/HomeStory"
 
 const missionPillars = [
@@ -52,6 +53,7 @@ export default async function Home() {
   return (
     <div>
       <HeroSequence />
+      <SponsorIntroduction />
       <HomeStory
         pillars={missionPillars}
         projects={projects ?? []}
