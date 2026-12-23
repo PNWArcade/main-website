@@ -1,0 +1,55 @@
+name: CI
+
+# Runs on every push and every pull request, so each commit and PR shows
+# a green check (passed) or a red X (failed) on GitHub.
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders so the build can run without real keys.
+      # No real secrets are needed or used here.
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: placeholder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      # The repo had 16 lint errors before CI was added (mostly `any` types in
+      # dashboard and API files). Lint runs and reports them, but does not fail
+      # the check yet. Once `npm run lint` is clean, delete the
+      # continue-on-error line so lint failures turn the check red.
+      - name: Lint (report only for now)
+        id: lint
+        continue-on-error: true
+        run: npm run lint -- .
+
+      - name: Note lint result
+        if: steps.lint.outcome == 'failure'
+        run: |
+          echo "### Lint found problems" >> "$GITHUB_STEP_SUMMARY"
+          echo "Lint is report-only for now. Open the Lint step above to see each file and line." >> "$GITHUB_STEP_SUMMARY"
