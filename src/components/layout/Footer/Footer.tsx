@@ -59,6 +59,8 @@ export async function Footer() {
                 Projects: NAV_LINKS.PROJECTS,
                 Team: NAV_LINKS.TEAM,
                 Events: NAV_LINKS.EVENTS,
+                Sponsors: NAV_LINKS.SPONSORS,
+                "Mini Games": NAV_LINKS.GAME,
                 Contact: NAV_LINKS.CONTACT,
                 Join: NAV_LINKS.JOIN,
               }).map(([label, href]) => (

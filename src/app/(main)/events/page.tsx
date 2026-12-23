@@ -3,6 +3,8 @@ import { EventCard } from "@/components/ui/cards/EventCard"
 import { PageHero } from "@/components/layout/PageHero"
 import { PageContainer } from "@/components/layout/PageContainer"
 import { Reveal } from "@/components/motion/Reveal"
+import { LaunchCountdown } from "@/components/home/LaunchCountdown"
+import { JOIN_URL } from "@/config/routes"
 
 export default async function EventsPage() {
   let events: Awaited<ReturnType<typeof fetchPnwEvents>> = []
@@ -29,13 +31,10 @@ export default async function EventsPage() {
           Join us for workshops, competitions, and networking opportunities.
         </p>
 
-        {failed ? (
-          <p className="py-8 text-center text-red-700">
-            Failed to load events. Please try again later.
-          </p>
-        ) : !events.length ? (
+        <div className="mb-8"><LaunchCountdown /></div>
+        {failed || !events.length ? (
           <p className="py-8 text-center text-muted-foreground">
-            No upcoming events at this time.
+            Check <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-purdue-aged underline">myPNWLife</a> for club meetings and upcoming campus activities.
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
