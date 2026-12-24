@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { Ellipsis, Gamepad2, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/buttons/Button"
 import { JOIN_URL, NAV_LINKS } from "@/config/routes"
 import { SiteLogo } from "@/components/layout/logo/SiteLogo"
@@ -17,15 +17,14 @@ const links = [
   { name: "Team", href: NAV_LINKS.TEAM },
   { name: "Events", href: NAV_LINKS.EVENTS },
   { name: "Sponsors", href: NAV_LINKS.SPONSORS },
+  { name: "Mini Games", href: NAV_LINKS.GAME },
   { name: "Contact", href: NAV_LINKS.CONTACT },
 ]
 
 export function Navbar({ isHomePage = false }: NavbarProps) {
   const [open, setOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const moreRef = useRef<HTMLDivElement>(null)
   const menuId = "site-mobile-menu"
   const overHero = isHomePage && !isScrolled
 
@@ -60,15 +59,6 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [open])
-
-  useEffect(() => {
-    if (!moreOpen) return
-    const closeOutside = (event: PointerEvent) => { if (!moreRef.current?.contains(event.target as Node)) setMoreOpen(false) }
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMoreOpen(false) }
-    document.addEventListener("pointerdown", closeOutside)
-    document.addEventListener("keydown", closeOnEscape)
-    return () => { document.removeEventListener("pointerdown", closeOutside); document.removeEventListener("keydown", closeOnEscape) }
-  }, [moreOpen])
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -108,7 +98,7 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
                 asChild
                 variant="ghost"
                 size="md"
-                className={`rounded-full px-2 text-sm lg:px-4 ${
+                className={`rounded-full px-2 text-sm xl:px-4 ${
                   overHero
                     ? "text-white/90 hover:bg-white/15 hover:text-white"
                     : "text-foreground hover:bg-black/5 hover:text-foreground"
@@ -117,10 +107,6 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
                 <Link href={link.href}>{link.name}</Link>
               </Button>
             ))}
-            <div className="relative" ref={moreRef}>
-              <Button type="button" variant="ghost" size="icon" aria-label="More navigation" aria-expanded={moreOpen} aria-controls="more-navigation" onClick={() => setMoreOpen(value => !value)} className={`rounded-full ${overHero ? "text-white hover:bg-white/15 hover:text-white" : "text-foreground hover:bg-black/5"}`}><Ellipsis className="h-5 w-5" /></Button>
-              {moreOpen && <div id="more-navigation" className="absolute right-0 mt-3 w-52 rounded-2xl border border-black/10 bg-white p-2 shadow-lg"><Link href={NAV_LINKS.GAME} onClick={() => setMoreOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"><Gamepad2 className="h-5 w-5 text-purdue-aged" />Mini Games</Link></div>}
-            </div>
           </div>
 
           <div className="hidden shrink-0 lg:flex">
@@ -134,6 +120,14 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
               </Link>
             </Button>
           </div>
+
+          <Link
+            href={NAV_LINKS.GAME}
+            onClick={() => setOpen(false)}
+            className={`ml-auto whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium lg:hidden ${overHero ? "text-white hover:bg-white/15" : "text-foreground hover:bg-black/5"}`}
+          >
+            Mini Games
+          </Link>
 
           <Button
             ref={toggleRef}
@@ -156,7 +150,7 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
           className="mx-3 mt-2 rounded-3xl border border-black/10 bg-white p-4 shadow-lg lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            {links.map((link) => (
+            {links.filter(link => link.href !== NAV_LINKS.GAME).map((link) => (
               <Button
                 key={link.name}
                 asChild
@@ -168,7 +162,6 @@ export function Navbar({ isHomePage = false }: NavbarProps) {
                 </Link>
               </Button>
             ))}
-            <Button asChild variant="ghost" className="justify-start text-foreground hover:bg-black/5"><Link href={NAV_LINKS.GAME} onClick={() => setOpen(false)}><Gamepad2 className="h-5 w-5 text-purdue-aged" />Mini Games</Link></Button>
             <Button asChild className="mt-2 rounded-full">
               <Link
                 href={JOIN_URL}
